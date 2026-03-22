@@ -1,0 +1,98 @@
+GAME TIMER
+==========
+
+A lightweight Windows desktop app that runs in the background and tracks how
+long you've been playing games each day. It shows a small overlay on screen
+and pops up reminders at regular intervals to help you manage your gaming time.
+
+
+SETUP
+=====
+
+Running from Python:
+  1. Install Python 3 if you don't have it
+  2. Install the dependency:  pip install psutil
+  3. Run:  python game_timer.py
+
+Running the compiled exe:
+  1. Go to the dist/ folder
+  2. Make sure config.json is in the same folder as GameTimer.exe
+  3. Run GameTimer.exe
+
+Auto-start with Windows:
+  Run install_startup.py (or InstallStartup.exe from dist/) once.
+  This adds the timer to your Windows startup so it launches automatically.
+
+To remove from startup:
+  Delete GameTimer.vbs from:
+  %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\
+
+
+FEATURES
+========
+
+- Tracks gaming time per day with a small always-on-top overlay (top-right corner)
+- Automatically detects when tracked games are running by checking process names
+- Popup reminders every 30 minutes of gameplay (configurable)
+- Shows your average daily gaming time based on history
+- Daily auto-reset at midnight, with past days saved to history
+- Data saves every 10 seconds while playing so nothing is lost on a crash
+- Draggable overlay window with semi-transparent dark theme
+- Runs silently with no console window when compiled
+- Supports tracking multiple games at once
+
+
+HOW TO USE
+==========
+
+The overlay:
+  - A small window appears in the top-right corner when running
+  - Red dot = a tracked game is currently running
+  - Gray dot = no tracked game detected
+  - Shows today's total gaming time in HH:MM:SS
+  - Shows your average play time per day
+  - Click and drag anywhere on it to move it
+
+Right-click menu:
+  - Set Popup Interval  -- change how often reminders appear (in minutes)
+  - Reset Today         -- reset today's timer back to 00:00:00
+  - Quit                -- save data and close the app
+
+Popup reminders:
+  - Appear at the center of screen after every interval of gameplay
+  - Show how long you've been playing today
+  - Click OK or close the window to dismiss
+
+
+CONFIGURATION
+=============
+
+Edit config.json to customize:
+
+{
+    "tracked_games": [
+        "javaw.exe",
+        "Minecraft.Windows.exe"
+    ],
+    "popup_interval_minutes": 30
+}
+
+tracked_games:
+  List of executable names to watch for. Add any game's .exe name here.
+  Matching is case-insensitive. To find a game's process name, open Task
+  Manager while the game is running and look at the process name.
+
+popup_interval_minutes:
+  How many minutes of gameplay between each reminder popup.
+  Can also be changed from the right-click menu at runtime.
+
+Note: javaw.exe is used by Minecraft Java Edition, but also by other Java
+programs. If you run other Java apps, they'll be counted too.
+
+
+DATA
+====
+
+Your gaming data is stored in data.json (created automatically).
+It tracks today's total seconds and keeps a history of past days.
+This file is saved frequently and survives app restarts.
