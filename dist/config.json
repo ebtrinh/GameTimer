@@ -1,7 +1,10 @@
 {
     "tracked_games": [
         "javaw.exe",
-        "Minecraft.Windows.exe"
+        "Minecraft.Windows.exe",
+        "RobloxPlayerBeta.exe",
+        "ULTRAKILL.exe",
+        "factorio.exe"
     ],
-    "popup_interval_minutes": 30
+    "popup_interval_minutes": 15
 }

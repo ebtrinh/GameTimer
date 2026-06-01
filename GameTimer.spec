@@ -1,5 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
-
+import shutil
+import os
 
 a = Analysis(
     ['game_timer.py'],
@@ -36,3 +37,10 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
 )
+
+# Copy config.json to dist so the exe always has the latest version
+dist_dir = os.path.join(SPECPATH, 'dist')
+os.makedirs(dist_dir, exist_ok=True)
+src_config = os.path.join(SPECPATH, 'config.json')
+if os.path.exists(src_config):
+    shutil.copy2(src_config, os.path.join(dist_dir, 'config.json'))

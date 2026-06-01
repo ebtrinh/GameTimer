@@ -193,8 +193,23 @@ class GameTimer:
         thread = threading.Thread(target=self._monitor_loop, daemon=True)
         thread.start()
 
+    def _reload_config(self):
+        try:
+            config = load_config()
+            self.game_processes = [p.lower() for p in config["tracked_games"]]
+            self.config = config
+        except Exception:
+            pass
+
     def _monitor_loop(self):
+        reload_counter = 0
         while self.running:
+            # Reload config every 30 seconds
+            reload_counter += 1
+            if reload_counter >= 30:
+                reload_counter = 0
+                self._reload_config()
+
             # Daily reset
             now = date.today()
             if now != self.today:
